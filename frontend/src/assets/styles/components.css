@@ -1,0 +1,277 @@
+/*
+ * Ink Teal Reusable UI Primitives
+ * Buttons, forms, tables, action groups, and layout utilities strictly following
+ * 8px corners, 8px spacing steps, thin #E7E2D9 borders, and flat elevation.
+ */
+
+/* --- Buttons --- */
+.it-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--it-space-1);
+  min-height: 40px;
+  padding: var(--it-space-1) var(--it-space-2);
+  border-radius: var(--it-radius);
+  border: 1px solid var(--it-border);
+  background-color: var(--it-surface);
+  color: var(--it-text);
+  font-size: var(--it-font-size-body);
+  font-weight: 500;
+  line-height: 1.25;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.it-btn:hover:not(:disabled) {
+  background-color: var(--it-surface-muted);
+  border-color: var(--it-border-strong);
+  color: var(--it-text);
+}
+
+.it-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Solid teal for the single main action */
+.it-btn--primary {
+  background-color: var(--it-primary);
+  border-color: var(--it-primary);
+  color: var(--it-text-on-teal);
+}
+
+.it-btn--primary:hover:not(:disabled) {
+  background-color: var(--it-primary-hover);
+  border-color: var(--it-primary-hover);
+  color: var(--it-text-on-teal);
+}
+
+/* Secondary white button with thin border */
+.it-btn--secondary {
+  background-color: var(--it-surface);
+  border-color: var(--it-border);
+  color: var(--it-text);
+}
+
+/* Delete / destructive action: white button with border and red text */
+.it-btn--danger {
+  background-color: var(--it-surface);
+  border-color: var(--it-border);
+  color: var(--it-danger);
+}
+
+.it-btn--danger:hover:not(:disabled) {
+  background-color: var(--it-danger-soft);
+  border-color: var(--it-danger-border);
+  color: var(--it-danger);
+}
+
+.it-btn--sm {
+  min-height: 32px;
+  padding: 0 var(--it-space-2);
+  font-size: 13px;
+}
+
+.it-btn--block {
+  width: 100%;
+}
+
+.it-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--it-space-1);
+}
+
+.it-actions--stack {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+/* --- Forms --- */
+.it-form-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--it-space-2);
+}
+
+.it-col-12 {
+  grid-column: span 12;
+}
+
+.it-col-6 {
+  grid-column: span 6;
+}
+
+.it-col-4 {
+  grid-column: span 4;
+}
+
+@media (max-width: 767px) {
+  .it-col-6,
+  .it-col-4 {
+    grid-column: span 12;
+  }
+}
+
+.it-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--it-space-1);
+}
+
+.it-label {
+  font-size: var(--it-font-size-body);
+  font-weight: 500;
+  color: var(--it-text);
+  margin: 0;
+}
+
+.it-input,
+.it-select,
+.it-textarea {
+  width: 100%;
+  min-height: 40px;
+  padding: var(--it-space-1) var(--it-space-2);
+  border-radius: var(--it-radius);
+  border: 1px solid var(--it-border);
+  background-color: var(--it-surface);
+  color: var(--it-text);
+  font-size: var(--it-font-size-body);
+  line-height: 1.5;
+  transition: border-color 0.15s ease;
+}
+
+.it-textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.it-input::placeholder,
+.it-textarea::placeholder {
+  color: var(--it-text-secondary);
+}
+
+.it-input:focus,
+.it-select:focus,
+.it-textarea:focus {
+  outline: none;
+  border-color: var(--it-primary);
+}
+
+.it-input:disabled,
+.it-select:disabled,
+.it-textarea:disabled {
+  background-color: var(--it-surface-muted);
+  color: var(--it-text-secondary);
+  cursor: not-allowed;
+}
+
+.it-form-section-title {
+  font-size: var(--it-font-size-body);
+  font-weight: 600;
+  color: var(--it-text);
+  margin: 0 0 var(--it-space-2) 0;
+}
+
+/* --- Search / Filter Bar --- */
+.it-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--it-space-1);
+}
+
+.it-filter-bar__grow {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+/* --- Tables --- */
+.it-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.it-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--it-surface);
+  font-size: var(--it-font-size-body);
+}
+
+.it-table thead th {
+  padding: var(--it-space-2);
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--it-text-secondary);
+  background-color: var(--it-bg);
+  border-bottom: 1px solid var(--it-border);
+  white-space: nowrap;
+}
+
+.it-table tbody td {
+  padding: var(--it-space-2);
+  color: var(--it-text);
+  border-bottom: 1px solid var(--it-border);
+  vertical-align: middle;
+}
+
+.it-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.it-table tbody tr:hover {
+  background-color: var(--it-bg);
+}
+
+.it-cell-strong {
+  font-weight: 600;
+  color: var(--it-text);
+}
+
+.it-cell-nowrap {
+  white-space: nowrap;
+}
+
+.it-cell-sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--it-text-secondary);
+}
+
+/* --- Spacing Helpers (8px steps) --- */
+.it-stack-2 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--it-space-2);
+}
+
+.it-stack-3 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--it-space-3);
+}
+
+.it-mb-2 {
+  margin-bottom: var(--it-space-2);
+}
+
+.it-mb-3 {
+  margin-bottom: var(--it-space-3);
+}
+
+.it-mt-2 {
+  margin-top: var(--it-space-2);
+}
+
+.it-mt-3 {
+  margin-top: var(--it-space-3);
+}

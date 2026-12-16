@@ -1,0 +1,63 @@
+/*
+ * Ink Teal Design System Tokens
+ * Consistent color palette, typography scale, 8px spacing grid, and border geometry.
+ */
+:root {
+  /* Core Surfaces */
+  --it-bg: #FAF8F4;
+  --it-surface: #FFFFFF;
+  --it-surface-muted: #F4F1EA;
+
+  /* Borders */
+  --it-border: #E7E2D9;
+  --it-border-strong: #D3CCC0;
+
+  /* Typography Colors */
+  --it-text: #1F2328;
+  --it-text-secondary: #646A73;
+  --it-text-on-teal: #FFFFFF;
+  --it-text-on-teal-muted: rgba(255, 255, 255, 0.78);
+
+  /* Primary Teal */
+  --it-primary: #1F4E5F;
+  --it-primary-hover: #173C49;
+  --it-primary-soft: #EAF0F2;
+  --it-primary-border: rgba(31, 78, 95, 0.24);
+
+  /* Accent Marker (used sparingly for markers, not small text) */
+  --it-accent: #C8702A;
+
+  /* Semantic Status */
+  --it-success: #2E7D4F;
+  --it-success-soft: #EAF4EE;
+  --it-success-border: rgba(46, 125, 79, 0.24);
+
+  --it-danger: #B3382C;
+  --it-danger-soft: #F9ECEA;
+  --it-danger-border: rgba(179, 56, 44, 0.24);
+
+  --it-neutral-soft: #F2EFE9;
+
+  /* Typography Scale */
+  --it-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --it-font-size-page-title: 24px;
+  --it-font-size-section-title: 18px;
+  --it-font-size-body: 14px;
+  --it-font-size-meta: 12px;
+
+  /* Corners & Borders */
+  --it-radius: 8px;
+  --it-border-width: 1px;
+
+  /* 8px Spacing Scale */
+  --it-space-1: 8px;
+  --it-space-2: 16px;
+  --it-space-3: 24px;
+  --it-space-4: 32px;
+  --it-space-5: 40px;
+  --it-space-6: 48px;
+
+  /* Layout Dimensions */
+  --it-sidebar-width: 248px;
+  --it-topbar-height: 56px;
+}
