@@ -4,6 +4,7 @@ import { useRouter } from 'vue-router'
 import { login } from '@/stores/auth'
 import StatusBadge from '@/components/common/StatusBadge.vue'
 import AlertBanner from '@/components/common/AlertBanner.vue'
+import { apiUrl } from '@/config/api'
 
 const router = useRouter()
 
@@ -23,7 +24,7 @@ async function changePassword() {
 
   try {
     const response = await fetch(
-      'http://127.0.0.1:5000/api/examiner/change-password',
+      apiUrl('/api/examiner/change-password'),
       {
         method: 'POST',
         headers: {

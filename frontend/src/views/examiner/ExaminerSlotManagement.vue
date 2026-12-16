@@ -8,10 +8,9 @@ import StatusBadge from '@/components/common/StatusBadge.vue'
 import AlertBanner from '@/components/common/AlertBanner.vue'
 import EmptyState from '@/components/common/EmptyState.vue'
 import LoadingState from '@/components/common/LoadingState.vue'
+import { apiUrl } from '@/config/api'
 
 const router = useRouter()
-
-const API_URL = 'http://127.0.0.1:5000'
 
 const examinations = ref([])
 const slots = ref([])
@@ -42,7 +41,7 @@ const fetchDashboard = async () => {
 
   try {
     const response = await fetch(
-      `${API_URL}/api/examiner/dashboard`,
+      apiUrl('/api/examiner/dashboard'),
       {
         headers: getHeaders()
       }
@@ -110,8 +109,8 @@ const saveSlot = async () => {
     const isEditing = editingSlotId.value !== null
 
     const url = isEditing
-      ? `${API_URL}/api/examiner/slots/${editingSlotId.value}`
-      : `${API_URL}/api/examiner/examinations/${form.value.examination_id}/slots`
+      ? apiUrl(`/api/examiner/slots/${editingSlotId.value}`)
+      : apiUrl(`/api/examiner/examinations/${form.value.examination_id}/slots`)
 
     const response = await fetch(url, {
       method: isEditing ? 'PUT' : 'POST',
@@ -175,7 +174,7 @@ const deleteSlot = async (slotId) => {
 
   try {
     const response = await fetch(
-      `${API_URL}/api/examiner/slots/${slotId}`,
+      apiUrl(`/api/examiner/slots/${slotId}`),
       {
         method: 'DELETE',
         headers: getHeaders()

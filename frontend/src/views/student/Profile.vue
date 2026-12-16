@@ -6,10 +6,11 @@ import PageHeader from '@/components/common/PageHeader.vue'
 import DataCard from '@/components/common/DataCard.vue'
 import AlertBanner from '@/components/common/AlertBanner.vue'
 import LoadingState from '@/components/common/LoadingState.vue'
+import { apiUrl } from '@/config/api'
 
 const router = useRouter()
 
-const API_URL = 'http://127.0.0.1:5000/api/profile'
+const API_URL = apiUrl('/api/profile')
 
 const profile = ref({
   name: '',

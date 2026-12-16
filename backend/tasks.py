@@ -552,9 +552,9 @@ def generate_student_csv_export(self, student_id):
             .all()
         )
 
-        export_directory = (
-            Path(flask_app.instance_path) / "exports"
-        )
+        export_directory = Path(
+            flask_app.config.get("EXPORT_DIR", "/data/exports")
+        ).resolve()
 
         export_directory.mkdir(
             parents=True,

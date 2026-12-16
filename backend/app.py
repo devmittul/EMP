@@ -86,7 +86,25 @@ def role_required(required_role):
 
 
 
+def _ensure_storage_directories(flask_app):
+    """Ensure SQLite parent directory and CSV export directory exist."""
+    db_uri = flask_app.config.get("SQLALCHEMY_DATABASE_URI", "")
+    if db_uri.startswith("sqlite:///") and db_uri != "sqlite:///:memory:":
+        raw_db_path = db_uri[len("sqlite:///"):].split("?", 1)[0]
+        if raw_db_path:
+            if raw_db_path.startswith("/"):
+                Path(raw_db_path).parent.mkdir(parents=True, exist_ok=True)
+            else:
+                Path(flask_app.instance_path).mkdir(parents=True, exist_ok=True)
+
+    Path(flask_app.config.get("EXPORT_DIR", "/data/exports")).mkdir(
+        parents=True,
+        exist_ok=True,
+    )
+
+
 with app.app_context():
+    _ensure_storage_directories(app)
     db.create_all()
 
 
@@ -3747,8 +3765,8 @@ def download_student_export(task_id):
 
 
 
-        export_directory = (
-            Path(app.instance_path) / "exports"
+        export_directory = Path(
+            app.config.get("EXPORT_DIR", "/data/exports")
         ).resolve()
 
 

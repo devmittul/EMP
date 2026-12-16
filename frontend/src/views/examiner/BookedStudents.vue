@@ -8,6 +8,7 @@ import StatusBadge from '@/components/common/StatusBadge.vue'
 import AlertBanner from '@/components/common/AlertBanner.vue'
 import EmptyState from '@/components/common/EmptyState.vue'
 import LoadingState from '@/components/common/LoadingState.vue'
+import { apiUrl } from '@/config/api'
 
 const router = useRouter()
 
@@ -23,7 +24,7 @@ const fetchBookings = async () => {
     const token = localStorage.getItem('access_token')
 
     const response = await fetch(
-      'http://127.0.0.1:5000/api/examiner/bookings',
+      apiUrl('/api/examiner/bookings'),
       {
         method: 'GET',
         headers: {

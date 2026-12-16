@@ -10,10 +10,11 @@ import StatusBadge from '@/components/common/StatusBadge.vue'
 import AlertBanner from '@/components/common/AlertBanner.vue'
 import EmptyState from '@/components/common/EmptyState.vue'
 import LoadingState from '@/components/common/LoadingState.vue'
+import { apiUrl } from '@/config/api'
 
 const router = useRouter()
 
-const API_URL = 'http://127.0.0.1:5000/api/student'
+const API_URL = apiUrl('/api/student')
 
 const student = ref({})
 

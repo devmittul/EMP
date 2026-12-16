@@ -7,10 +7,11 @@ import StatusBadge from '@/components/common/StatusBadge.vue'
 import AlertBanner from '@/components/common/AlertBanner.vue'
 import EmptyState from '@/components/common/EmptyState.vue'
 import LoadingState from '@/components/common/LoadingState.vue'
+import { apiUrl } from '@/config/api'
 
-const COURSE_API_URL = 'http://127.0.0.1:5000/api/admin/courses'
-const EXAM_API_URL = 'http://127.0.0.1:5000/api/admin/examinations'
-const EXAMINER_API_URL = 'http://127.0.0.1:5000/api/admin/examiners'
+const COURSE_API_URL = apiUrl('/api/admin/courses')
+const EXAM_API_URL = apiUrl('/api/admin/examinations')
+const EXAMINER_API_URL = apiUrl('/api/admin/examiners')
 
 const examiners = ref([])
 const examinations = ref([])

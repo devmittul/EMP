@@ -10,10 +10,9 @@ import StatusBadge from '@/components/common/StatusBadge.vue'
 import AlertBanner from '@/components/common/AlertBanner.vue'
 import EmptyState from '@/components/common/EmptyState.vue'
 import LoadingState from '@/components/common/LoadingState.vue'
+import { apiUrl } from '@/config/api'
 
 const router = useRouter()
-
-const API_URL = 'http://127.0.0.1:5000'
 
 const dashboard = ref(null)
 const loading = ref(true)
@@ -32,7 +31,7 @@ const fetchDashboard = async () => {
     }
 
     const response = await fetch(
-      `${API_URL}/api/examiner/dashboard`,
+      apiUrl('/api/examiner/dashboard'),
       {
         headers: {
           Authorization: `Bearer ${token}`
@@ -70,7 +69,7 @@ const completeExamination = async (examId) => {
     const token = localStorage.getItem('access_token')
 
     const response = await fetch(
-      `${API_URL}/api/examiner/examinations/${examId}/complete`,
+      apiUrl(`/api/examiner/examinations/${examId}/complete`),
       {
         method: 'PUT',
         headers: {

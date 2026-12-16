@@ -9,6 +9,7 @@ import StatusBadge from '@/components/common/StatusBadge.vue'
 import AlertBanner from '@/components/common/AlertBanner.vue'
 import EmptyState from '@/components/common/EmptyState.vue'
 import LoadingState from '@/components/common/LoadingState.vue'
+import { apiUrl } from '@/config/api'
 
 const router = useRouter()
 
@@ -25,7 +26,7 @@ const searched = ref(false)
 
 async function fetchExaminations() {
   try {
-    const response = await fetch('http://127.0.0.1:5000/api/admin/examinations', {
+    const response = await fetch(apiUrl('/api/admin/examinations'), {
       headers: {
         Authorization: `Bearer ${accessToken.value}`
       }
@@ -50,7 +51,7 @@ async function fetchRegisteredStudents() {
   loading.value = true
 
   try {
-    const response = await fetch('http://127.0.0.1:5000/api/admin/registered-students', {
+    const response = await fetch(apiUrl('/api/admin/registered-students'), {
       headers: {
         Authorization: `Bearer ${accessToken.value}`
       }
@@ -89,7 +90,7 @@ async function searchStudents() {
     }
 
     const response = await fetch(
-      `http://127.0.0.1:5000/api/admin/registered-students?${params.toString()}`,
+      apiUrl(`/api/admin/registered-students?${params.toString()}`),
       {
         headers: {
           Authorization: `Bearer ${accessToken.value}`

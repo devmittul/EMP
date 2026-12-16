@@ -69,6 +69,7 @@ import { ref } from 'vue'
 import { login } from '@/stores/auth'
 import { useRouter } from 'vue-router'
 import AlertBanner from '@/components/common/AlertBanner.vue'
+import { apiUrl } from '@/config/api'
 
 const router = useRouter()
 
@@ -87,7 +88,7 @@ async function handleLogin() {
   }
 
   try {
-    const response = await fetch('http://127.0.0.1:5000/api/login', {
+    const response = await fetch(apiUrl('/api/login'), {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'

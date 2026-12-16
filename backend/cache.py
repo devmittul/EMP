@@ -12,8 +12,8 @@ def init_cache(app):
     app.extensions["redis_cache"] = Redis.from_url(
         app.config["CACHE_REDIS_URL"],
         decode_responses=True,
-        socket_connect_timeout=1,
-        socket_timeout=1
+        socket_connect_timeout=5,
+        socket_timeout=5
     )
 
 

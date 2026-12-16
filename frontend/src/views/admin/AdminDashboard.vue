@@ -7,6 +7,7 @@ import StatCard from '@/components/common/StatCard.vue'
 import AlertBanner from '@/components/common/AlertBanner.vue'
 import LoadingState from '@/components/common/LoadingState.vue'
 import DataCard from '@/components/common/DataCard.vue'
+import { apiUrl } from '@/config/api'
 
 const statistics = ref({})
 const loading = ref(true)
@@ -17,7 +18,7 @@ async function fetchStatistics() {
   errorMessage.value = ''
 
   try {
-    const response = await fetch('http://127.0.0.1:5000/api/admin/dashboard', {
+    const response = await fetch(apiUrl('/api/admin/dashboard'), {
       method: 'GET',
       headers: {
         Authorization: `Bearer ${accessToken.value}`

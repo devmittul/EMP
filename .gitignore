@@ -6,12 +6,18 @@ __pycache__/
 *.py[cod]
 *$py.class
 
-# Backend Runtime & Database
+# Backend Runtime, Database & Exports
 instance/
+exports/
+*.csv
 *.db
+*.db-*
+*.sqlite
 *.sqlite3
+*.sqlite-*
 celerybeat-schedule*
 celerybeat.pid
+dump.rdb
 
 # Environment Variables
 .env
@@ -41,14 +47,6 @@ lerna-debug.log*
 # Editor & OS
 .DS_Store
 .idea/
-.vscode/*
-!.vscode/extensions.json
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
-
 .vscode/*
 !.vscode/extensions.json
 *.suo

@@ -1,4 +1,4 @@
-# Examination Management Portal (EMP)
+#      (EMP)
 
 Examination Management Portal (EMP) is a full-stack web application designed to simplify and automate examination workflows in educational institutions. It provides role-based portals for **Admins**, **Examiners**, and **Students** to manage courses, examinations, rubric criteria, time slots, bookings, evaluations, result publication, and automated reporting.
 

@@ -7,6 +7,7 @@ import StatusBadge from '@/components/common/StatusBadge.vue'
 import AlertBanner from '@/components/common/AlertBanner.vue'
 import EmptyState from '@/components/common/EmptyState.vue'
 import LoadingState from '@/components/common/LoadingState.vue'
+import { apiUrl } from '@/config/api'
 
 const results = ref([])
 const loading = ref(true)
@@ -24,7 +25,7 @@ const fetchResults = async () => {
       return
     }
 
-    const response = await fetch('http://127.0.0.1:5000/api/student/results', {
+    const response = await fetch(apiUrl('/api/student/results'), {
       method: 'GET',
       headers: {
         Authorization: `Bearer ${token}`,

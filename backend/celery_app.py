@@ -1,3 +1,4 @@
+from pathlib import Path
 from celery import Celery, Task
 from app import app as flask_app
 
@@ -14,6 +15,11 @@ class FlaskTask(Task):
             return self.run(*args, **kwargs)
 
 
+beat_schedule_file = Path(
+    flask_app.config.get("CELERY_BEAT_SCHEDULE_FILE", "/data/celerybeat-schedule")
+)
+beat_schedule_file.parent.mkdir(parents=True, exist_ok=True)
+
 celery_app = Celery(
     "examination_management_portal",
     task_cls=FlaskTask,
@@ -26,6 +32,10 @@ celery_app.conf.update(
     broker_url=flask_app.config["CELERY_BROKER_URL"],
 
     result_backend=flask_app.config["CELERY_RESULT_BACKEND"],
+
+    broker_connection_retry_on_startup=True,
+
+    beat_schedule_filename=str(beat_schedule_file),
 
 
     

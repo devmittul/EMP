@@ -9,6 +9,7 @@ import StatusBadge from '@/components/common/StatusBadge.vue'
 import AlertBanner from '@/components/common/AlertBanner.vue'
 import EmptyState from '@/components/common/EmptyState.vue'
 import LoadingState from '@/components/common/LoadingState.vue'
+import { apiUrl } from '@/config/api'
 
 const router = useRouter()
 
@@ -23,7 +24,7 @@ const fetchHistory = async () => {
   errorMessage.value = ''
 
   try {
-    const response = await fetch('http://127.0.0.1:5000/api/admin/history', {
+    const response = await fetch(apiUrl('/api/admin/history'), {
       method: 'GET',
       headers: {
         Authorization: `Bearer ${accessToken.value}`

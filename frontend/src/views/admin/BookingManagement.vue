@@ -9,6 +9,7 @@ import StatusBadge from '@/components/common/StatusBadge.vue'
 import AlertBanner from '@/components/common/AlertBanner.vue'
 import EmptyState from '@/components/common/EmptyState.vue'
 import LoadingState from '@/components/common/LoadingState.vue'
+import { apiUrl } from '@/config/api'
 
 const router = useRouter()
 
@@ -35,7 +36,7 @@ async function fetchBookings() {
     }
 
     const response = await fetch(
-      `http://127.0.0.1:5000/api/admin/bookings?${params.toString()}`,
+      apiUrl(`/api/admin/bookings?${params.toString()}`),
       {
         method: 'GET',
         headers: {
@@ -61,7 +62,7 @@ async function fetchBookings() {
 
 async function fetchSlots() {
   try {
-    const response = await fetch('http://127.0.0.1:5000/api/admin/slots', {
+    const response = await fetch(apiUrl('/api/admin/slots'), {
       method: 'GET',
       headers: {
         Authorization: `Bearer ${accessToken.value}`
@@ -112,7 +113,7 @@ async function rescheduleBooking() {
 
   try {
     const response = await fetch(
-      `http://127.0.0.1:5000/api/admin/bookings/${selectedBooking.value.booking_id}/reschedule`,
+      apiUrl(`/api/admin/bookings/${selectedBooking.value.booking_id}/reschedule`),
       {
         method: 'PUT',
         headers: {

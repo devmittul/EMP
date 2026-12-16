@@ -79,6 +79,7 @@
 <script setup>
 import { ref } from 'vue'
 import AlertBanner from '@/components/common/AlertBanner.vue'
+import { apiUrl } from '@/config/api'
 
 const name = ref('')
 const email = ref('')
@@ -96,7 +97,7 @@ async function handleRegister() {
   }
 
   try {
-    const response = await fetch('http://127.0.0.1:5000/api/register', {
+    const response = await fetch(apiUrl('/api/register'), {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json'

@@ -7,11 +7,11 @@ import DataCard from '@/components/common/DataCard.vue'
 import StatusBadge from '@/components/common/StatusBadge.vue'
 import AlertBanner from '@/components/common/AlertBanner.vue'
 import LoadingState from '@/components/common/LoadingState.vue'
+import { apiUrl } from '@/config/api'
 
 const route = useRoute()
 const router = useRouter()
 
-const API_URL = 'http://127.0.0.1:5000'
 const bookingId = route.params.booking_id
 
 const booking = ref(null)
@@ -37,7 +37,7 @@ const fetchEvaluationDetails = async () => {
 
   try {
     const response = await fetch(
-      `${API_URL}/api/examiner/bookings/${bookingId}/evaluate`,
+      apiUrl(`/api/examiner/bookings/${bookingId}/evaluate`),
       {
         headers: {
           Authorization: `Bearer ${localStorage.getItem('access_token')}`
@@ -91,7 +91,7 @@ const submitEvaluation = async () => {
 
   try {
     const response = await fetch(
-      `${API_URL}/api/examiner/bookings/${bookingId}/evaluate`,
+      apiUrl(`/api/examiner/bookings/${bookingId}/evaluate`),
       {
         method: 'POST',
         headers: {
